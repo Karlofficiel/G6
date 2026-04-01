@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G6 Coders | Solutions Technologiques</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --bg-card: #161b33;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #06b6d4;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #2d3768;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --gradient: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+        .navbar {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000; padding: 1rem 0; transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 1.6rem; font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex; list-style: none; gap: 2.5rem; align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-secondary); text-decoration: none;
+            font-weight: 500; transition: all 0.3s; position: relative;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active { color: var(--text-primary); }
+
+        .nav-menu a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after { width: 100%; }
+
+        .btn-connect {
+            background: var(--gradient); color: white !important;
+            padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 600;
+        }
+
+        .btn-connect::after { display: none; }
+        .btn-connect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .hamburger {
+            display: none; flex-direction: column;
+            gap: 5px; cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px; height: 3px;
+            background: var(--text-primary);
+            transition: 0.3s; border-radius: 3px;
+        }
+
+        .hero {
+            margin-top: 70px; height: calc(100vh - 70px);
+            min-height: 600px; position: relative;
+            overflow: hidden; display: flex;
+            align-items: center; justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(10,14,39,0.9) 0%, rgba(26,31,58,0.8) 100%),
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1920') center/cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center; max-width: 900px;
+            padding: 0 2rem; animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem; margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem; color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex; gap: 1rem;
+            justify-content: center; flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 10px;
+            font-weight: 600; text-decoration: none;
+            transition: all 0.3s; display: inline-block;
+            border: none; cursor: pointer; font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient); color: white;
+            box-shadow: 0 5px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(37, 99, 235, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent; color: var(--text-primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary); color: white;
+        }
+
+        section { padding: 6rem 0; }
+
+        .container {
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+        }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+
+        .section-title {
+            font-size: 2.8rem; margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary); font-size: 1.1rem;
+        }
+
+        .services { background: var(--bg-secondary); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card); padding: 2.5rem;
+            border-radius: 16px; border: 1px solid var(--border);
+            transition: all 0.4s; opacity: 0; transform: translateY(30px);
+        }
+
+        .service-card.visible { opacity: 1; transform: translateY(0); }
+
+        .service-card:hover {
+            transform: translateY(-5px); border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .service-card i {
+            font-size: 3rem; background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 { margin-bottom: 1rem; font-size: 1.4rem; }
+        .service-card p { color: var(--text-secondary); }
+
+        .timeline {
+            position: relative; max-width: 1000px; margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: ''; position: absolute; width: 3px;
+            background: var(--primary); left: 50%;
+            top: 0; bottom: 0; transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 20px 40px; position: relative; width: 50%;
+            opacity: 0; transform: translateX(-30px);
+            transition: all 0.6s;
+        }
+
+        .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+        .timeline-item:nth-child(even) {
+            left: 50%; transform: translateX(30px);
+        }
+
+        .timeline-item:nth-child(even).visible { transform: translateX(0); }
+
+        .timeline-content {
+            background: var(--bg-card); padding: 2rem;
+            border-radius: 12px; border: 1px solid var(--border);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary-light); margin-bottom: 0.8rem;
+        }
+
+        .timeline-content p { color: var(--text-secondary); }
+
+        .timeline-dot {
+            position: absolute; width: 20px; height: 20px;
+            background: var(--primary); border-radius: 50%;
+            top: 25px; right: -10px;
+            border: 4px solid var(--bg-secondary);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px; right: auto;
+        }
+
+        .team { background: var(--bg-secondary); }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 2.5rem;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .team-card {
+            background: var(--bg-card); border-radius: 16px;
+            overflow: hidden; border: 1px solid var(--border);
+            transition: all 0.4s;
+            min-width: 320px;
+            flex-shrink: 0;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .team-img { 
+            width: 100%; 
+            height: 300px; 
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .team-img img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .team-card:hover .team-img img { transform: scale(1.05); }
+
+        .team-info { padding: 1.8rem; text-align: center; }
+        .team-info h3 { margin-bottom: 0.5rem; }
+
+        .role {
+            color: var(--primary-light); font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .contact { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .partner-card {
+            background: var(--bg-card); padding: 2.5rem;
+            border-radius: 16px; text-align: center;
+            border: 1px solid var(--border); transition: all 0.4s;
+            min-width: 220px;
+            flex-shrink: 0;
+        }
+
+        .partner-card:hover {
+            border-color: var(--primary); transform: translateY(-5px);
+        }
+
+        .partner-icon {
+            font-size: 3.5rem; background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .news { background: var(--bg-secondary); }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .news-card {
+            background: var(--bg-card); border-radius: 16px;
+            overflow: hidden; border: 1px solid var(--border);
+            transition: all 0.4s; opacity: 0; transform: translateY(30px);
+        }
+
+        .news-card.visible { opacity: 1; transform: translateY(0); }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .news-img { position: relative; height: 240px; overflow: hidden; }
+
+        .news-img img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .news-date {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--gradient); color: white;
+            padding: 0.5rem 1rem; border-radius: 8px;
+            font-weight: 600; font-size: 0.9rem;
+        }
+
+        .news-content { padding: 1.8rem; }
+        .news-content h3 { margin-bottom: 1rem; }
+        .news-content p { color: var(--text-secondary); margin-bottom: 1.2rem; }
+
+        .read-more {
+            color: var(--primary-light); text-decoration: none;
+            font-weight: 600; display: inline-flex;
+            align-items: center; gap: 0.5rem; transition: gap 0.3s;
+        }
+
+        .read-more:hover { gap: 1rem; }
+
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem; margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            color: var(--primary-light); margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-col p {
+            color: var(--text-secondary); margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+
+        .social-links a {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: var(--bg-card); color: var(--text-primary);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s; text-decoration: none;
+            border: 1px solid var(--border);
+        }
+
+        .social-links a:hover {
+            background: var(--primary); transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center; padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000; opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: var(--bg-card); padding: 3rem;
+            border-radius: 20px; width: 90%; max-width: 480px;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9) translateY(20px); transition: all 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+        .modal-close {
+            position: absolute; top: 20px; right: 20px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--bg-secondary); border: 1px solid var(--border);
+            color: var(--text-primary); font-size: 1.3rem;
+            cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--primary); transform: rotate(90deg);
+        }
+
+        .modal-header { text-align: center; margin-bottom: 2.5rem; }
+
+        .modal-header h2 {
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p { color: var(--text-secondary); }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label {
+            display: block; margin-bottom: 0.6rem;
+            color: var(--text-primary); font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%; padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border); border-radius: 10px;
+            color: var(--text-primary); font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-options {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 1.8rem;
+            font-size: 0.9rem;
+        }
+
+        .form-options a {
+            color: var(--primary-light); text-decoration: none;
+        }
+
+        .submit-btn {
+            width: 100%; padding: 1rem;
+            background: var(--gradient); color: white;
+            border: none; border-radius: 10px;
+            font-size: 1.05rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .modal-footer {
+            text-align: center; margin-top: 1.8rem;
+            padding-top: 1.5rem; border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .modal-footer a {
+            color: var(--primary-light); text-decoration: none;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed; left: -100%; top: 70px;
+                flex-direction: column; background: var(--bg-secondary);
+                width: 100%; text-align: center; transition: 0.4s;
+                padding: 3rem 0; gap: 2rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-menu.active { left: 0; }
+            .hamburger { display: flex; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2.2rem; }
+            .timeline::after { left: 30px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                width: 100%; left: 0;
+                padding-left: 80px; padding-right: 20px;
+            }
+            .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+                left: 20px; right: auto;
+            }
+            .team-card, .partner-card { min-width: 280px; }
+        }
+                    /* =========================================
+   MODAL CONTACT - Dark Theme Compatible
+   ========================================= */
+
+.modal-contact {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* État actif pour afficher le modal */
+.modal-contact.active {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 3rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 480px;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 60px var(--shadow);
+    transform: scale(0.9) translateY(20px);
+    transition: all 0.3s ease;
+    position: relative;
+    animation: modalSlideIn 0.3s ease forwards;
+}
+
+.modal-contact.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+@keyframes modalSlideIn {
+    to {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Bouton Fermer (croix) */
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    background: var(--primary);
+    transform: rotate(90deg);
+    color: white;
+}
+
+/* Titre du modal */
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.modal-content > p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* Champs du formulaire */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Bouton Envoyer */
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Responsive Mobile */
+@media (max-width: 576px) {
+    .modal-content {
+        padding: 2rem;
+        margin: 1rem;
+    }
+    
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .close-modal {
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        font-size: 1.3rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-code"></i>
+                G6 CODERS
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#equipe">Équipe</a></li>
+                <li><a href="#partenaires">Partenaires</a></li>
+                <li><a href="#actualites">Actualités</a></li>
+                <li><a href="#contact-modal" id="btn-open-contact">Nous Contacter</a></li>
+                <li><a href="#" class="btn-connect" id="openModal">Connexion</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Solutions Technologiques Innovantes</h1>
+            <p>Développement web, mobile, marketing digital et design graphique pour propulser votre entreprise vers le succès</p>
+            <div class="cta-buttons">
+                <a href="#services" class="btn btn-primary">Nos Services</a>
+                <a href="#apropos" class="btn btn-outline">En Savoir Plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nos Services</h2>
+                <p class="section-subtitle">Des solutions complètes pour votre transformation digitale</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Développement Web</h3>
+                    <p>Sites web modernes, responsives et optimisés pour le référencement naturel et les performances.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Applications Mobiles</h3>
+                    <p>Applications iOS et Android natives et cross-platform performantes et intuitives.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Marketing Digital</h3>
+                    <p>Stratégies SEO, réseaux sociaux et publicité en ligne pour maximiser votre visibilité.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Design Graphique</h3>
+                    <p>Identité visuelle, logos et supports de communication professionnels et percutants.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cloud"></i>
+                    <h3>Cloud & Infrastructure</h3>
+                    <p>Solutions cloud sécurisées, migration et gestion d'infrastructure IT complète.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersécurité</h3>
+                    <p>Audit de sécurité, protection des données et conformité RGPD pour votre tranquillité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section" id="apropos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Notre Histoire</h2>
+                <p class="section-subtitle">Plus de 10 ans d'innovation et d'excellence</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2015 - La Genèse</h3>
+                        <p>Tout a commencé dans un garage avec trois passionnés d'informatique. Notre vision : démocratiser l'accès aux technologies de pointe.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2018 - Expansion</h3>
+                        <p>Premier bureau officiel ouvert. Notre équipe s'agrandit pour atteindre 15 experts passionnés.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2020 - Innovation</h3>
+                        <p>Lancement des divisions Marketing Digital et Infographie pour des solutions 360°.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2024 - Reconnaissance</h3>
+                        <p>Plusieurs prix industriels et plus de 200 clients satisfaits témoignent de notre excellence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2026 - Avenir</h3>
+                        <p>Innovation continue avec l'IA et les nouvelles technologies pour accompagner votre transformation.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Carousel (6 membres) -->
+    <section class="team" id="equipe">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Notre Équipe</h2>
+                <p class="section-subtitle">Des experts passionnés à votre service</p>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-track" id="teamTrack">
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="3.jpg" alt="Jean Dupont">
+                        </div>
+                        <div class="team-info">
+                            <h3>Karl Evans</h3>
+                            <p class="role">Fondateur</p>
+                            <p class="contact"><i class="fas fa-phone"></i> +237 693 74 75 92</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="1.jpg" alt="Marie Martin">
+                        </div>
+                        <div class="team-info">
+                            <h3>Ashley Samira</h3>
+                            <p class="role">Co-Fondatrice</p>
+                            <p class="contact"><i class="fas fa-phone"></i> +237 699 94 15 92</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="4.jpg" alt="Pierre Bernard">
+                        </div>
+                        <div class="team-info">
+                            <h3>Lawal Georges</h3>
+                            <p class="role"> Développeur Web & Mobile</p>
+                            <p class="contact"><i class="fas fa-phone"></i> +237 697 57 24 45</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Sophie Petit">
+                        </div>
+                        <div class="team-info">
+                            <h3>Jeanne </h3>
+                            <p class="role">Secretaire</p>
+                            <p class="contact"><i class="fas fa-phone"></i> +237 688 05 33 68</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" alt="Lucas Moreau">
+                        </div>
+                        <div class="team-info">
+                            <h3>Mystral</h3>
+                            <p class="role">Développeur Python <br>e Intelligence Artificielle</p>
+                            <p class="contact"><i class="fas fa-phone"></i> +237 676 55 83 64</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="2.jpg" alt="Emma Laurent">
+                        </div>
+                        <div class="team-info">
+                            <h3>Corey</h3>
+                            <p class="role">Design Graphique</p>
+                            <p class="contact"><i class="fas fa-phone"></i> +237 620 76 63 92</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Carousel (6 partenaires) -->
+    <section class="partners" id="partenaires">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nos Partenaires</h2>
+                <p class="section-subtitle">Ils nous font confiance</p>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-track" id="partnerTrack">
+                    <div class="partner-card">
+                        <div class="partner-icon"><i class="fab fa-microsoft"></i></div>
+                        <h3>Microsoft</h3>
+                        <p>Partenaire technologique</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon"><i class="fab fa-google"></i></div>
+                        <h3>Google</h3>
+                        <p>Cloud & Marketing</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon"><i class="fab fa-aws"></i></div>
+                        <h3>Amazon AWS</h3>
+                        <p>Infrastructure Cloud</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon"><i class="fab fa-adobe"></i></div>
+                        <h3>Adobe</h3>
+                        <p>Solutions créatives</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon"><i class="fab fa-salesforce"></i></div>
+                        <h3>Salesforce</h3>
+                        <p>CRM & Solutions</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon"><i class="fab fa-oracle"></i></div>
+                        <h3>Oracle</h3>
+                        <p>Base de données</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="news" id="actualites">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Actualités</h2>
+                <p class="section-subtitle">Suivez nos dernières actualités</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800" alt="Conférence">
+                        <span class="news-date">15 Mars 2026</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Conférence Tech 2026</h3>
+                        <p>Nous avons participé à la grande conférence technologique annuelle sur l'IA et le cloud.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" alt="Recrue">
+                        <span class="news-date">10 Mars 2026</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Nouvelle Recrue</h3>
+                        <p>Bienvenue à notre nouveau développeur senior pour renforcer le pôle mobile.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800" alt="Formation">
+                        <span class="news-date">5 Mars 2026</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Session de Formation</h3>
+                        <p>Formation intensive de notre équipe sur les dernières technologies React et Node.js.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Formulaire de Contact -->
+<div id="contact-modal" class="modal-contact">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Poser un problème </h2>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" required placeholder="votre@email.com">
+            </div>
+            <div class="form-group">
+                <label for="contact-phone">Téléphone</label>
+                <input type="tel" id="contact-phone" name="phone" required placeholder="+237 6XX XX XX XX">
+            </div>
+            <div class="form-group">
+                <label for="contact-occupation">Occupation</label>
+                <input type="text" id="contact-occupation" name="occupation" placeholder="Votre problème">
+            </div>
+            <button type="submit" class="btn-submit">Envoyer</button>
+        </form>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>G6 Coders</h3>
+                    <p>Votre partenaire technologique de confiance</p>
+                    <p>Nous Materialisons vos pensées technologiques en offrant des services de haute qualité.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> evanstsague@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +237 693 74 75 92</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Cameroun, Douala</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Liens Rapides</h3>
+                    <p><a href="#services" style="color:var(--text-secondary);text-decoration:none;">Nos Services</a></p>
+                    <p><a href="#equipe" style="color:var(--text-secondary);text-decoration:none;">Notre Équipe</a></p>
+                    <p><a href="#actualites" style="color:var(--text-secondary);text-decoration:none;">Actualités</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 G6 Coders. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Espace Membre</h2>
+                <p>Connectez-vous à votre compte</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label><input type="checkbox"> Se souvenir de moi</label>
+                    <a href="#">Mot de passe oublié?</a>
+                </div>
+                <button type="submit" class="submit-btn">Se connecter</button>
+            </form>
+            <div class="modal-footer">
+                Pas encore de compte? <a href="#">Contactez-nous</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Active Navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Modal Login
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openModal = document.getElementById('openModal');
+        const closeModal = document.getElementById('closeModal');
+
+        openModal.addEventListener('click', (e) => {
+            e.preventDefault();
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModal.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✅ Connexion réussie ! Bienvenue sur G6 Coders.');
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .timeline-item, .news-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Carousel Auto-Scroll (3 seconds) - Fixed for images
+        function initCarousel(trackId, interval = 3000) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            
+            const cards = track.querySelectorAll(':scope > *');
+            if (cards.length === 0) return;
+            
+            let currentIndex = 0;
+            const cardWidth = cards[0].offsetWidth + 40; // width + gap
+            
+            function scrollToNext() {
+                currentIndex++;
+                if (currentIndex >= cards.length) {
+                    currentIndex = 0;
+                }
+                const offset = -currentIndex * cardWidth;
+                track.style.transform = `translateX(${offset}px)`;
+            }
+            
+            // Start auto-scroll every 3 seconds
+            setInterval(scrollToNext, interval);
+        }
+
+        // Initialize carousels after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                initCarousel('teamTrack', 3000);
+                initCarousel('partnerTrack', 3000);
+            }, 500);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (!this.classList.contains('btn-connect')) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+   
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('contact-modal');
+    const btns = document.querySelectorAll('#btn-open-contact, .open-contact-link');
+    const closeBtn = document.querySelector('.close-modal');
+
+    // Ouvrir le modal
+    btns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+        });
+    });
+
+    // Fermer avec la croix
+    closeBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+
+    // Fermer en cliquant en dehors
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+
+    // Fermer avec la touche Échap
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            modal.classList.remove('active');
+        }
+    });
+});
+
+</script>
+</body>
+</html>

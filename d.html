@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - G6 Coders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --bg-card: #161b33;
+            --bg-sidebar: #0d1129;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #2d3768;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .sidebar-logo {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo img {
+            height: 55px;
+            display: block;
+            margin: 0 auto 1rem;
+        }
+
+        .sidebar-logo span {
+            display: block;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-info {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-email {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin: 0.3rem 1rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.9rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .nav-link i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-link.logout {
+            color: #ef4444;
+        }
+
+        .nav-link.logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .status {
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status.active { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .status.pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.7rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin-right: 5px;
+        }
+
+        .btn-edit { background: rgba(37, 99, 235, 0.15); color: var(--primary-light); }
+        .btn-delete { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .btn-edit:hover, .btn-delete:hover { transform: scale(1.1); }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-box .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1000;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            width: 90%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .modal {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="logo-g6-coders.png" alt="G6 Coders">
+                <span>G6 CODERS</span>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">JD</div>
+                <div class="user-name" id="userName">Jean Dupont</div>
+                <div class="user-email" id="userEmail">jean@g6coders.com</div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-section="profil">
+                        <i class="fas fa-user"></i>
+                        <span>Mon Profil</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="equipe">
+                        <i class="fas fa-users"></i>
+                        <span>Gérer l'Équipe</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="partenaires">
+                        <i class="fas fa-handshake"></i>
+                        <span>Gérer les Partenaires</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="actualites">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Gérer l'Actualité</span>
+                    </a>
+                </li>
+                <li class="nav-item" style="margin-top: 1rem;">
+                    <a href="#" class="nav-link logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Déconnexion</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Profil Section -->
+            <section class="page-section active" id="profil">
+                <div class="page-header">
+                    <h1>Mon Profil</h1>
+                    <p>Gérez vos informations personnelles</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="value">12</div>
+                        <div class="label">Membres d'équipe</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">8</div>
+                        <div class="label">Partenaires</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">24</div>
+                        <div class="label">Projets en cours</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">156</div>
+                        <div class="label">Tâches complétées</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Informations Personnelles</h3>
+                    </div>
+                    <div class="card-body">
+                        <table>
+                            <tr>
+                                <td width="150"><strong>Nom</strong></td>
+                                <td id="profileName">Jean Dupont</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td id="profileEmail">jean@g6coders.com</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rôle</strong></td>
+                                <td>Administrateur</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Membre depuis</strong></td>
+                                <td>15 Janvier 2020</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Équipe Section -->
+            <section class="page-section" id="equipe">
+                <div class="page-header">
+                    <h1>Gérer l'Équipe</h1>
+                    <p>Gérez les membres de votre équipe</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Membres de l'Équipe</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('modalEquipe', 'add')">
+                            <i class="fas fa-plus"></i> Ajouter
+                        </button>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Rôle</th>
+                                    <th>Email</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jean Dupont</td>
+                                    <td>CEO & Fondateur</td>
+                                    <td>jean@g6coders.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalEquipe', 'edit', {name: 'Jean Dupont', role: 'CEO & Fondateur', email: 'jean@g6coders.com', phone: '+33 6 12 34 56 78', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('membre')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Marie Martin</td>
+                                    <td>Directrice Technique</td>
+                                    <td>marie@g6coders.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalEquipe', 'edit', {name: 'Marie Martin', role: 'Directrice Technique', email: 'marie@g6coders.com', phone: '+33 6 23 45 67 89', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('membre')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Pierre Bernard</td>
+                                    <td>Lead Développeur</td>
+                                    <td>pierre@g6coders.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalEquipe', 'edit', {name: 'Pierre Bernard', role: 'Lead Développeur', email: 'pierre@g6coders.com', phone: '+33 6 34 56 78 90', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('membre')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sophie Petit</td>
+                                    <td>Chef de Projet</td>
+                                    <td>sophie@g6coders.com</td>
+                                    <td><span class="status pending">Congé</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalEquipe', 'edit', {name: 'Sophie Petit', role: 'Chef de Projet', email: 'sophie@g6coders.com', phone: '+33 6 45 67 89 01', status: 'conge'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('membre')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Lucas Moreau</td>
+                                    <td>Designer Graphique</td>
+                                    <td>lucas@g6coders.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalEquipe', 'edit', {name: 'Lucas Moreau', role: 'Designer Graphique', email: 'lucas@g6coders.com', phone: '+33 6 56 78 90 12', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('membre')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Emma Laurent</td>
+                                    <td>Développeuse Full Stack</td>
+                                    <td>emma@g6coders.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalEquipe', 'edit', {name: 'Emma Laurent', role: 'Développeuse Full Stack', email: 'emma@g6coders.com', phone: '+33 6 67 89 01 23', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('membre')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partenaires Section -->
+            <section class="page-section" id="partenaires">
+                <div class="page-header">
+                    <h1>Gérer les Partenaires</h1>
+                    <p>Gérez vos partenaires commerciaux</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Liste des Partenaires</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('modalPartenaire', 'add')">
+                            <i class="fas fa-plus"></i> Ajouter
+                        </button>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Partenaire</th>
+                                    <th>Catégorie</th>
+                                    <th>Contact</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i class="fab fa-microsoft"></i> Microsoft</td>
+                                    <td>Technologique</td>
+                                    <td>contact@microsoft.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalPartenaire', 'edit', {name: 'Microsoft', category: 'technologique', email: 'contact@microsoft.com', phone: '+33 1 23 45 67 89', website: 'https://microsoft.com', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('partenaire')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fab fa-google"></i> Google</td>
+                                    <td>Cloud & Marketing</td>
+                                    <td>contact@google.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalPartenaire', 'edit', {name: 'Google', category: 'cloud', email: 'contact@google.com', phone: '+33 1 23 45 67 89', website: 'https://google.com', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('partenaire')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fab fa-aws"></i> Amazon AWS</td>
+                                    <td>Infrastructure</td>
+                                    <td>contact@aws.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalPartenaire', 'edit', {name: 'Amazon AWS', category: 'cloud', email: 'contact@aws.com', phone: '+33 1 23 45 67 89', website: 'https://aws.amazon.com', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('partenaire')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fab fa-adobe"></i> Adobe</td>
+                                    <td>Créatif</td>
+                                    <td>contact@adobe.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalPartenaire', 'edit', {name: 'Adobe', category: 'creatif', email: 'contact@adobe.com', phone: '+33 1 23 45 67 89', website: 'https://adobe.com', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('partenaire')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fab fa-salesforce"></i> Salesforce</td>
+                                    <td>CRM</td>
+                                    <td>contact@salesforce.com</td>
+                                    <td><span class="status active">Actif</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalPartenaire', 'edit', {name: 'Salesforce', category: 'crm', email: 'contact@salesforce.com', phone: '+33 1 23 45 67 89', website: 'https://salesforce.com', status: 'actif'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('partenaire')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fab fa-oracle"></i> Oracle</td>
+                                    <td>Base de données</td>
+                                    <td>contact@oracle.com</td>
+                                    <td><span class="status pending">Négociation</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalPartenaire', 'edit', {name: 'Oracle', category: 'database', email: 'contact@oracle.com', phone: '+33 1 23 45 67 89', website: 'https://oracle.com', status: 'negociation'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('partenaire')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actualités Section -->
+            <section class="page-section" id="actualites">
+                <div class="page-header">
+                    <h1>Gérer l'Actualité</h1>
+                    <p>Gérez les articles et actualités</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Articles Publiés</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('modalActualite', 'add')">
+                            <i class="fas fa-plus"></i> Nouvel Article
+                        </button>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Titre</th>
+                                    <th>Date</th>
+                                    <th>Auteur</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Conférence Tech 2026</td>
+                                    <td>15 Mars 2026</td>
+                                    <td>Jean Dupont</td>
+                                    <td><span class="status active">Publié</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalActualite', 'edit', {title: 'Conférence Tech 2026', author: 'jean', date: '2026-03-15', category: 'evenement', content: 'Nous avons participé à la grande conférence technologique annuelle...', status: 'publie'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('article')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Nouvelle Recrue</td>
+                                    <td>10 Mars 2026</td>
+                                    <td>Marie Martin</td>
+                                    <td><span class="status active">Publié</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalActualite', 'edit', {title: 'Nouvelle Recrue', author: 'marie', date: '2026-03-10', category: 'entreprise', content: 'Bienvenue à notre nouveau développeur senior...', status: 'publie'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('article')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Session de Formation</td>
+                                    <td>5 Mars 2026</td>
+                                    <td>Pierre Bernard</td>
+                                    <td><span class="status active">Publié</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalActualite', 'edit', {title: 'Session de Formation', author: 'pierre', date: '2026-03-05', category: 'technologie', content: 'Notre équipe a suivi une formation intensive...', status: 'publie'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('article')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Nouveau Partenariat</td>
+                                    <td>1 Mars 2026</td>
+                                    <td>Sophie Petit</td>
+                                    <td><span class="status pending">Brouillon</span></td>
+                                    <td>
+                                        <button class="btn btn-icon btn-edit" onclick="openModal('modalActualite', 'edit', {title: 'Nouveau Partenariat', author: 'sophie', date: '2026-03-01', category: 'partenariat', content: 'Nous sommes fiers d\'annoncer notre partenariat...', status: 'brouillon'})" title="Modifier"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-icon btn-delete" onclick="deleteItem('article')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Équipe -->
+    <div class="modal-overlay" id="modalEquipe">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalEquipeTitle"><i class="fas fa-user-plus"></i> Ajouter un Membre</h3>
+                <button class="modal-close" onclick="closeModal('modalEquipe')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formEquipe">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom *</label>
+                            <input type="text" id="equipeNom" placeholder="Ex: Jean Dupont" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Prénom *</label>
+                            <input type="text" id="equipePrenom" placeholder="Ex: Jean" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="equipeEmail" placeholder="jean@g6coders.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rôle *</label>
+                        <select id="equipeRole" required>
+                            <option value="">Sélectionner un rôle</option>
+                            <option value="ceo">CEO & Fondateur</option>
+                            <option value="directeur">Directeur Technique</option>
+                            <option value="developpeur">Développeur</option>
+                            <option value="designer">Designer Graphique</option>
+                            <option value="chef-projet">Chef de Projet</option>
+                            <option value="marketing">Marketing</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="equipePhone" placeholder="+33 6 12 34 56 78">
+                        </div>
+                        <div class="form-group">
+                            <label>Statut</label>
+                            <select id="equipeStatus">
+                                <option value="actif">Actif</option>
+                                <option value="conge">En congé</option>
+                                <option value="inactif">Inactif</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" onclick="closeModal('modalEquipe')">Annuler</button>
+                <button type="submit" form="formEquipe" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Partenaire -->
+    <div class="modal-overlay" id="modalPartenaire">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalPartenaireTitle"><i class="fas fa-handshake"></i> Ajouter un Partenaire</h3>
+                <button class="modal-close" onclick="closeModal('modalPartenaire')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formPartenaire">
+                    <div class="form-group">
+                        <label>Nom du Partenaire *</label>
+                        <input type="text" id="partenaireNom" placeholder="Ex: Microsoft" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Catégorie *</label>
+                        <select id="partenaireCategorie" required>
+                            <option value="">Sélectionner une catégorie</option>
+                            <option value="technologique">Technologique</option>
+                            <option value="cloud">Cloud & Infrastructure</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="creatif">Créatif</option>
+                            <option value="crm">CRM</option>
+                            <option value="database">Base de données</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email de Contact *</label>
+                        <input type="email" id="partenaireEmail" placeholder="contact@entreprise.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" id="partenairePhone" placeholder="+33 1 23 45 67 89">
+                    </div>
+                    <div class="form-group">
+                        <label>Site Web</label>
+                        <input type="url" id="partenaireWebsite" placeholder="https://www.entreprise.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Statut</label>
+                        <select id="partenaireStatus">
+                            <option value="actif">Actif</option>
+                            <option value="negociation">En négociation</option>
+                            <option value="inactif">Inactif</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" onclick="closeModal('modalPartenaire')">Annuler</button>
+                <button type="submit" form="formPartenaire" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Actualité -->
+    <div class="modal-overlay" id="modalActualite">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalActualiteTitle"><i class="fas fa-newspaper"></i> Nouvel Article</h3>
+                <button class="modal-close" onclick="closeModal('modalActualite')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formActualite">
+                    <div class="form-group">
+                        <label>Titre de l'Article *</label>
+                        <input type="text" id="actualiteTitre" placeholder="Ex: Conférence Tech 2026" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Auteur *</label>
+                            <select id="actualiteAuteur" required>
+                                <option value="">Sélectionner un auteur</option>
+                                <option value="jean">Jean Dupont</option>
+                                <option value="marie">Marie Martin</option>
+                                <option value="pierre">Pierre Bernard</option>
+                                <option value="sophie">Sophie Petit</option>
+                                <option value="lucas">Lucas Moreau</option>
+                                <option value="emma">Emma Laurent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date de Publication</label>
+                            <input type="date" id="actualiteDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Catégorie</label>
+                        <select id="actualiteCategorie">
+                            <option value="entreprise">Entreprise</option>
+                            <option value="technologie">Technologie</option>
+                            <option value="evenement">Événement</option>
+                            <option value="partenariat">Partenariat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Contenu *</label>
+                        <textarea id="actualiteContenu" rows="6" placeholder="Rédigez votre article..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Statut</label>
+                        <select id="actualiteStatus">
+                            <option value="brouillon">Brouillon</option>
+                            <option value="publie">Publié</option>
+                            <option value="planifie">Planifié</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" onclick="closeModal('modalActualite')">Annuler</button>
+                <button type="submit" form="formActualite" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Navigation
+        const navLinks = document.querySelectorAll('.nav-link[data-section]');
+        const pageSections = document.querySelectorAll('.page-section');
+        const pageTitle = document.querySelector('.page-header h1');
+        const pageDesc = document.querySelector('.page-header p');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                navLinks.forEach(l => l.classList.remove('active'));
+                pageSections.forEach(s => s.classList.remove('active'));
+                
+                link.classList.add('active');
+                
+                const sectionId = link.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+                
+                const titles = {
+                    'profil': { title: 'Mon Profil', desc: 'Gérez vos informations personnelles' },
+                    'equipe': { title: "Gérer l'Équipe", desc: 'Gérez les membres de votre équipe' },
+                    'partenaires': { title: 'Gérer les Partenaires', desc: 'Gérez vos partenaires commerciaux' },
+                    'actualites': { title: "Gérer l'Actualité", desc: 'Gérez les articles et actualités' }
+                };
+                
+                pageTitle.textContent = titles[sectionId].title;
+                pageDesc.textContent = titles[sectionId].desc;
+                
+                sidebar.classList.remove('active');
+            });
+        });
+
+        // Modal Functions with Edit/Add Mode
+        let currentModalMode = 'add';
+        let currentModalType = '';
+
+        function openModal(modalId, mode = 'add', data = null) {
+            currentModalMode = mode;
+            currentModalType = modalId;
+            
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Update modal title based on mode
+            if (mode === 'edit') {
+                if (modalId === 'modalEquipe') {
+                    document.getElementById('modalEquipeTitle').innerHTML = '<i class="fas fa-user-edit"></i> Modifier un Membre';
+                    // Fill form with data
+                    if (data) {
+                        document.getElementById('equipeNom').value = data.name.split(' ')[0] || '';
+                        document.getElementById('equipePrenom').value = data.name.split(' ')[1] || '';
+                        document.getElementById('equipeEmail').value = data.email || '';
+                        document.getElementById('equipeRole').value = data.role || '';
+                        document.getElementById('equipePhone').value = data.phone || '';
+                        document.getElementById('equipeStatus').value = data.status || 'actif';
+                    }
+                } else if (modalId === 'modalPartenaire') {
+                    document.getElementById('modalPartenaireTitle').innerHTML = '<i class="fas fa-handshake"></i> Modifier un Partenaire';
+                    if (data) {
+                        document.getElementById('partenaireNom').value = data.name || '';
+                        document.getElementById('partenaireCategorie').value = data.category || '';
+                        document.getElementById('partenaireEmail').value = data.email || '';
+                        document.getElementById('partenairePhone').value = data.phone || '';
+                        document.getElementById('partenaireWebsite').value = data.website || '';
+                        document.getElementById('partenaireStatus').value = data.status || 'actif';
+                    }
+                } else if (modalId === 'modalActualite') {
+                    document.getElementById('modalActualiteTitle').innerHTML = '<i class="fas fa-newspaper"></i> Modifier un Article';
+                    if (data) {
+                        document.getElementById('actualiteTitre').value = data.title || '';
+                        document.getElementById('actualiteAuteur').value = data.author || '';
+                        document.getElementById('actualiteDate').value = data.date || '';
+                        document.getElementById('actualiteCategorie').value = data.category || '';
+                        document.getElementById('actualiteContenu').value = data.content || '';
+                        document.getElementById('actualiteStatus').value = data.status || 'brouillon';
+                    }
+                }
+            } else {
+                // Add mode - reset forms
+                resetForm(modalId);
+                if (modalId === 'modalEquipe') {
+                    document.getElementById('modalEquipeTitle').innerHTML = '<i class="fas fa-user-plus"></i> Ajouter un Membre';
+                } else if (modalId === 'modalPartenaire') {
+                    document.getElementById('modalPartenaireTitle').innerHTML = '<i class="fas fa-handshake"></i> Ajouter un Partenaire';
+                } else if (modalId === 'modalActualite') {
+                    document.getElementById('modalActualiteTitle').innerHTML = '<i class="fas fa-newspaper"></i> Nouvel Article';
+                }
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetForm(modalId);
+        }
+
+        function resetForm(modalId) {
+            if (modalId === 'modalEquipe') {
+                document.getElementById('formEquipe').reset();
+            } else if (modalId === 'modalPartenaire') {
+                document.getElementById('formPartenaire').reset();
+            } else if (modalId === 'modalActualite') {
+                document.getElementById('formActualite').reset();
+            }
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+
+        // Form Submissions
+        document.getElementById('formEquipe').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const action = currentModalMode === 'edit' ? 'modifié' : 'ajouté';
+            alert(`✅ Membre ${action} avec succès !`);
+            closeModal('modalEquipe');
+        });
+
+        document.getElementById('formPartenaire').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const action = currentModalMode === 'edit' ? 'modifié' : 'ajouté';
+            alert(`✅ Partenaire ${action} avec succès !`);
+            closeModal('modalPartenaire');
+        });
+
+        document.getElementById('formActualite').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const action = currentModalMode === 'edit' ? 'modifié' : 'créé';
+            alert(`✅ Article ${action} avec succès !`);
+            closeModal('modalActualite');
+        });
+
+        // Delete Function
+        function deleteItem(type) {
+            const types = {
+                'membre': 'membre',
+                'partenaire': 'partenaire',
+                'article': 'article'
+            };
+            
+            if (confirm(`⚠️ Êtes-vous sûr de vouloir supprimer ce ${types[type]} ?`)) {
+                alert(`🗑️ ${types[type].charAt(0).toUpperCase() + types[type].slice(1)} supprimé avec succès !`);
+            }
+        }
+
+        // Set User Info
+        function setUserInfo(name, email) {
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userEmail').textContent = email;
+            document.getElementById('profileName').textContent = name;
+            document.getElementById('profileEmail').textContent = email;
+            
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
+                localStorage.removeItem('user');
+                window.location.href = 'connexion.html';
+            }
+        }
+
+        // Load user on page load
+        window.addEventListener('load', () => {
+            const user = localStorage.getItem('user');
+            if (user) {
+                const userData = JSON.parse(user);
+                setUserInfo(userData.name, userData.email);
+            } else {
+                setUserInfo('Jean Dupont', 'jean@g6coders.com');
+            }
+        });
+    </script>
+</body>
+</html>
